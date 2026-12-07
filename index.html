@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalcBlade — Exact-Damage Card Battler</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!--
+        CS50x 2026 Final Project: CalcBlade
+        Citation: Initial project structure and UI scaffolding assisted by AI (Gemini/Antigravity)
+        per CS50x Final Project AI guidelines.
+    -->
+    <div class="app-container">
+        <!-- Top Status Bar -->
+        <header class="hud-bar">
+            <div class="hud-item">
+                <span class="hud-label">FLOOR</span>
+                <span id="floor-display" class="hud-value">1</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">HERO HP</span>
+                <div class="hp-bar-wrapper">
+                    <div id="player-hp-fill" class="hp-bar-fill player-fill"></div>
+                    <span id="player-hp-text" class="hp-bar-text">50 / 50</span>
+                </div>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">EXACT KILLS</span>
+                <span id="exact-kills-display" class="hud-value">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">BEST FLOOR</span>
+                <span id="best-floor-display" class="hud-value">1</span>
+            </div>
+        </header>
+
+        <!-- Monster Arena -->
+        <main class="battle-stage">
+            <section class="monster-zone" id="monster-zone">
+                <div class="monster-badge" id="monster-tier">NORMAL ENEMY</div>
+                <div class="monster-avatar" id="monster-avatar" aria-hidden="true">👾</div>
+                <h1 class="monster-name" id="monster-name">Number Slime</h1>
+
+                <div class="target-box">
+                    <span class="target-label">TARGET HP (EXACT HIT)</span>
+                    <span class="target-number" id="monster-hp">24</span>
+                </div>
+
+                <p class="combat-log" id="combat-log">
+                    Combine cards using +, −, ×, ÷ to match the Monster's exact HP!
+                </p>
+            </section>
+
+            <!-- Skills / Relics Bar (Phase 3 ready) -->
+            <section class="skills-bar">
+                <button id="btn-hint" class="skill-btn" type="button" title="Reveal the first step of a valid Exact Hit solution">
+                    🔮 Hint (<span id="hint-charges">2</span>)
+                </button>
+                <button id="btn-nudge-up" class="skill-btn" type="button" title="Select 1 card, then click +1">
+                    ⬆️ Card +1 (<span id="nudge-charges">2</span>)
+                </button>
+                <button id="btn-nudge-down" class="skill-btn" type="button" title="Select 1 card, then click -1">
+                    ⬇️ Card −1
+                </button>
+            </section>
+
+            <!-- Hand of Number Cards -->
+            <section class="hand-section">
+                <div id="cards-container" class="cards-container">
+                    <!-- Cards rendered dynamically by js/ui.js -->
+                </div>
+            </section>
+
+            <!-- Operators & Action Controls -->
+            <section class="controls-panel">
+                <div class="operators-group" role="group" aria-label="Math Operators">
+                    <button class="op-btn" data-op="+" type="button">+</button>
+                    <button class="op-btn" data-op="-" type="button">−</button>
+                    <button class="op-btn" data-op="*" type="button">×</button>
+                    <button class="op-btn" data-op="/" type="button">÷</button>
+                </div>
+
+                <div class="actions-group">
+                    <button id="btn-undo" class="action-btn secondary" type="button" disabled>↩ Undo</button>
+                    <button id="btn-reset" class="action-btn secondary" type="button" disabled>⟳ Reset Hand</button>
+                    <button id="btn-attack" class="action-btn attack" type="button" disabled>⚔️ Strike with Selected Card</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Overlay for Victory / Upgrade / Game Over -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h2 id="modal-title">Exact Hit!</h2>
+            <p id="modal-message">You defeated the monster without taking a scratch!</p>
+            <div id="upgrade-choices" class="upgrade-choices hidden"></div>
+            <button id="btn-modal-continue" class="action-btn attack" type="button">Next Floor →</button>
+        </div>
+    </div>
+
+    <!-- Scripts loaded in dependency order (works both on file:// and HTTP servers) -->
+    <script defer src="js/solver.js"></script>
+    <script defer src="js/state.js"></script>
+    <script defer src="js/combat.js"></script>
+    <script defer src="js/ui.js"></script>
+    <script defer src="js/main.js"></script>
+</body>
+</html>
